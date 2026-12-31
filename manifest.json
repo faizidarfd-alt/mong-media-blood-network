@@ -1,0 +1,13 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "MONG MEDIA BLOOD DONATION NETWORK",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "MONG MEDIA BLOOD",
+  "start_url": "/",
+  "theme_color": "#d22f2f",
+  "id": "mong-media-blood-network",
+  "description": "MONG MEDIA BLOOD DONATION NETWORK – Managed by Faizi Dar. A platform for blood donors and emergency blood donation services."
+}
