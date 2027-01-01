@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#8f0d1b">
@@ -1150,7 +1149,46 @@
             <span class="rev-tag">Build Rev: 2026.12.31-auth-url-fix-v3</span>
           </div>
 
-          
+          <div class="card" id="supabase-connection-card">
+            <h3 style="margin:0 0 6px;color:var(--red-deep);">Network Information &amp; Supabase Connection</h3>
+            <p class="section-sub" style="margin-bottom:12px;">
+              Use only your <strong>Project URL</strong> and <strong>Publishable / Anon Key</strong>. Never paste a <code>service_role</code> key or DB password.
+            </p>
+
+            <div class="form-group">
+              <label class="form-label" for="sb-url-input">Supabase Project URL</label>
+              <input type="url" id="sb-url-input" class="form-control no-icon" placeholder="https://your-project-ref.supabase.co">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="sb-key-input">Supabase Publishable / Anon Key</label>
+              <div class="input-wrap">
+                <input type="password" id="sb-key-input" class="form-control no-icon" style="padding-right:40px;" placeholder="sb_publishable_... or eyJ...">
+                <button type="button" class="toggle-pass" id="toggle-sb-key-btn" aria-label="Toggle key visibility">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="test-supabase-btn" onclick="window.testSupabaseConnection(event)">
+                <i class="fa-solid fa-wifi"></i> Test Connection
+              </button>
+              <button type="button" class="btn btn-danger btn-sm" id="save-test-supabase-btn">
+                <i class="fa-solid fa-floppy-disk"></i> Save &amp; Test
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="copy-diag-btn">
+                <i class="fa-solid fa-copy"></i> Copy Diagnostics
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="clear-supabase-btn">
+                Clear Config
+              </button>
+            </div>
+
+            <div id="supabase-diag-banner" class="diag-banner" role="status">
+              Ready. Enter your Project URL and Publishable/Anon Key, then tap Test Connection.
+            </div>
+          </div>
 
           <div class="card" id="legacy-migration-card">
             <h3 style="margin:0 0 6px;color:var(--red-deep);">One-Time Legacy localStorage Migration</h3>
@@ -2384,12 +2422,5 @@
     })();
   </script>
 
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js');
-  });
-}
-</script>
-<link rel="manifest" href="./manifest.json">
+
 </body></html>
